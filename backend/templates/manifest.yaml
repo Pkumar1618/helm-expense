@@ -81,4 +81,4 @@ spec:
         name: cpu
         target:
           type: Utilization
-          averageUtilization: {{ .Values.hpa.cpuUtilization }}# usually 75 in real environment.
+          averageUtilization: {{ .Values.hpa.cpuUtilization }} # usually 75 in real environment.
