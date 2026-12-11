@@ -7,28 +7,36 @@ metadata:
     app: frontend
     tier: web
     project: expense
+
 spec:
   replicas: {{ .Values.deployment.replicas }}
+
   selector:
     matchLabels:
       app: frontend
       tier: web
       project: expense
+
   template:
     metadata:
       labels:
         app: frontend
         tier: web
         project: expense
+
     spec:
       containers:
       - name: frontend
         image: kumarprashanth/frontend:{{ .Values.deployment.imageVersion }}
-        resources: 
+        imagePullPolicy: Always
+
+        ports:
+        - containerPort: 80
+
+        resources:
           requests:
             cpu: 100m
             memory: 128Mi
-          # limits should be greter than or equalts to requests. 
-          limits: 
-            cpu: 100m
-            memory: 128Mi 
+          limits:
+            cpu: 200m
+            memory: 256Mi
